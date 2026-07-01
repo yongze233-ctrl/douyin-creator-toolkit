@@ -1,0 +1,22 @@
+node_modules/
+__pycache__/
+*.pyc
+.env
+*.db
+*.xlsx
+*.log
+config/config.yaml
+data/comments/
+# 临时文件
+_tmp*
+# 生成的报告/输出
+modules/04-content-advisor/outputs/
+# 用户上传的本地爆款素材
+modules/03-trending-collector/inputs/*.mp4
+modules/03-trending-collector/inputs/*.mov
+modules/03-trending-collector/inputs/*.mkv
+modules/03-trending-collector/inputs/*.webm
+modules/03-trending-collector/inputs/*.txt
+modules/03-trending-collector/inputs/*.json
+# Chrome profile (大量小文件，不应提交)
+chrome-profile/

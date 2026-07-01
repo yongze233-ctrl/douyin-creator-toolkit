@@ -1,0 +1,24 @@
+# 抖音创作者工具包 · Python 依赖
+
+# 浏览器自动化
+playwright>=1.40.0
+
+# Excel 解析
+openpyxl>=3.1.0
+
+# 配置解析
+pyyaml>=6.0
+
+# AI 调用（OpenAI 兼容）
+openai>=1.10.0
+
+# Web 服务
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+
+# ASR 语音转文字（二选一，推荐 faster-whisper）
+# faster-whisper>=1.0.0
+# openai-whisper>=20231117
+
+# 其他工具
+python-multipart>=0.0.9

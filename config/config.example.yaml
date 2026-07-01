@@ -1,0 +1,48 @@
+# ============================================================
+# 抖音创作者工具包 · 配置模板
+# 复制为 config.yaml 并填写
+# ============================================================
+
+# Chrome 配置
+chrome:
+  profile_path: "~/.hermes/chrome-profile"  # Chrome用户数据目录
+  headless: false                            # 是否无头模式
+
+# 抖音创作者中心
+douyin:
+  creator_url: "https://creator.douyin.com/creator-micro/data-center/content"
+  comment_url: "https://creator.douyin.com/creator-micro/interactive/comment"
+
+# AI 配置（用于评论回复和选题建议）
+ai:
+  provider: "openai"           # openai / deepseek / custom
+  api_key: "${AI_API_KEY}"     # 环境变量引用
+  model: "gpt-4o-mini"         # 模型
+  comment_reply_prompt: ""     # 自定义回复风格
+  temperature: 0.7
+
+# 数据库
+# 注意：01-data-export 的 douyin_hourly.py 默认使用 ~/.hermes/douyin_stats.db
+# 为保证全项目数据一致，建议使用相同路径
+database:
+  path: "~/.hermes/douyin_stats.db"  # SQLite 数据库路径
+
+# Telegram 通知（可选）
+telegram:
+  bot_token: "${TELEGRAM_BOT_TOKEN}"
+  chat_id: "${TELEGRAM_CHAT_ID}"
+
+# 热门采集配置
+trending:
+  interval_minutes: 60          # 采集间隔（分钟）
+  max_per_run: 50               # 每次最大采集量
+  categories:                   # 分类筛选
+    - "全部"
+  min_plays: 10000              # 最低播放量过滤
+
+# 评论回复配置
+comment_reply:
+  auto_reply_enabled: true      # 是否启用自动回复
+  reply_interval_seconds: 30    # 回复间隔（防限流）
+  max_replies_per_run: 20       # 每轮最大回复数
+  reply_templates_path: "modules/02-comment-reply/references/templates.json"
